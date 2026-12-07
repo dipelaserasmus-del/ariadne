@@ -129,8 +129,10 @@ class ArchiveTest extends TestCase
             ->assertSee('Στον κάδο όταν γράφτηκε στο αρχείο')->assertSee('παλιό.pdf')->assertSee('16/03/2019 08:00')
             ->assertSee('Έλειπαν ήδη από την εφαρμογή όταν γράφτηκε το έτος: χαμένο.pdf.')
             ->assertSee('‹ Προηγούμενο');
-        $this->get('/2019/protocol/1')->assertSee('Πρωτόκολλο: Δημιουργία')->assertSee('07/01/2019 09:00')->assertSee('Επόμενο ›');
-        $this->get('/2019/protocol/3')->assertNotFound();   // deleted: on the page of the deleted ones
+        $this->get('/2019/protocol/1')->assertSee('Πρωτόκολλο: Δημιουργία')->assertSee('07/01/2019 09:00')->assertSee('Επόμενο ›')
+            ->assertDontSee('Πρωτόκολλο: Στον κάδο')    // the history of the deleted protocol that had number 1 too
+            ->assertSee('Με τον ίδιο αριθμό υπήρχε και πρωτόκολλο που διαγράφηκε');
+        $this->get('/2019/protocol/3')->assertNotFound();   // never registered (number 3 is missing)
         $this->get('/2019/deleted')->assertOk()->assertSee('Καταχωρίστηκε κατά λάθος')->assertSee('λάθος.pdf');
     }
 

@@ -74,7 +74,8 @@ class ArchiveController extends Controller
 
         return view('protocol', ['p' => $p, 'row' => $row, 'labels' => $p->labels(), 'files' => $p->files($number),
             'missing' => $p->rows('SELECT * FROM missing_files WHERE number = ?', [$number]),
-            'history' => $p->rows('SELECT * FROM history WHERE number = ? ORDER BY at, id', [$number]),
+            // a deleted protocol whose number was given again keeps its own history (format 1: history.deleted_protocol)
+            'history' => $p->rows('SELECT * FROM history WHERE number = ? AND deleted_protocol IS NULL ORDER BY at, id', [$number]),
             'deletedAs' => $p->rows('SELECT * FROM deleted_protocols WHERE number = ? ORDER BY id', [$number]),
             'neighbours' => $p->neighbours($number), 'organization' => $p->organization()]);
     }
