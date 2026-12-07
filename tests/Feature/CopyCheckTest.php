@@ -90,7 +90,7 @@ class CopyCheckTest extends TestCase
         $this->assertTrue(CopyCheck::due(CarbonImmutable::parse('2026-12-07 22:00')));
         $this->assertTrue(CopyCheck::due(CarbonImmutable::parse('2026-12-08 03:00')));
 
-        app(CopyCheck::class)->run(quick: true);   // finished «now», 2026-12-07 10:00
+        app(CopyCheck::class)->run();   // a full check, finished «now», 2026-12-07 10:00 (a quick one does not count: review of AR03)
         $this->assertFalse(CopyCheck::due(CarbonImmutable::parse('2026-12-10 22:00')), 'three days later');
         $this->assertTrue(CopyCheck::due(CarbonImmutable::parse('2026-12-14 22:00')), 'seven days later, at night');
         $this->assertFalse(CopyCheck::due(CarbonImmutable::parse('2026-12-14 12:00')), 'seven days later, office hours');
@@ -98,6 +98,44 @@ class CopyCheckTest extends TestCase
 
         $this->artisan('ariadne:check-copies', ['--if-due' => true])->assertSuccessful();   // 10:00, three hours later: not due
         $this->assertCount(1, CopyCheck::history());
+    }
+
+    public function test_a_year_only_in_the_copy_is_checked_too(): void
+    {
+        // review of AR03: the surviving copy is what the year would be put back from
+        File::moveDirectory($this->base.'/archive/2020', $this->base.'/lost-2020');
+        unlink($this->base.'/copy/2020/README.txt');
+
+        app(CopyCheck::class)->run();
+
+        $e = CopyCheck::last()['years'][2020];
+        $this->assertSame(['missing', 'failed'], [$e['archive'], $e['copy']]);
+        $this->assertStringContainsString('Δεύτερο αντίγραφο: Λείπει το README.txt', implode("\n", $e['problems']));
+    }
+
+    public function test_a_quick_check_neither_postpones_the_full_one_nor_clears_its_findings(): void
+    {
+        // review of AR03
+        $this->travelTo(CarbonImmutable::parse('2026-12-01 22:00'));
+        $file = $this->base.'/copy/2019/files/2019-03/00004/1-Απόφαση.docx';
+        file_put_contents($file, strrev(file_get_contents($file)));   // same size: only a full check sees it
+        app(CopyCheck::class)->run();
+        $this->assertFalse(CopyCheck::lastFull()['ok']);
+
+        $this->travelTo(CarbonImmutable::parse('2026-12-09 21:00'));
+        app(CopyCheck::class)->run(quick: true);
+        $this->assertTrue(CopyCheck::last()['ok'], 'the quick check sees nothing');
+        $this->assertSame('Ο τελευταίος έλεγχος του αρχείου βρήκε προβλήματα.', CopyCheck::warning(), 'the full one still counts');
+        $this->assertTrue(CopyCheck::due(CarbonImmutable::parse('2026-12-09 22:00')), 'the full check is due: the quick one does not postpone it');
+        $this->get('/status')->assertSee('Τελευταίος πλήρης έλεγχος');
+    }
+
+    public function test_a_server_never_on_at_night_gets_its_first_check_by_day(): void
+    {
+        // review of AR03: never checked: from the first time the schedule asked
+        $this->assertFalse(CopyCheck::due(CarbonImmutable::parse('2026-12-01 10:00')));
+        $this->assertFalse(CopyCheck::due(CarbonImmutable::parse('2026-12-10 10:00')), 'nine days: still waiting for a night');
+        $this->assertTrue(CopyCheck::due(CarbonImmutable::parse('2026-12-15 10:00')), 'fourteen days: by day');
     }
 
     public function test_the_administrators_are_told_by_e_mail_when_it_finds_problems(): void

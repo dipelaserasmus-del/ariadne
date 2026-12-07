@@ -47,6 +47,10 @@ final class CopyCheck
         $result['finished_at'] = CarbonImmutable::now()->toIso8601String();
         $result['quick'] = $quick;
         $this->write('last.json', $result);
+        if (! $quick) {
+            // review of AR03: the schedule and the warning go by full checks; a quick one (sizes only) never stands in
+            $this->write('last-full.json', $result);
+        }
         $history = self::read('history.json') ?? [];
         array_unshift($history, ['finished_at' => $result['finished_at'], 'ok' => $result['ok'], 'quick' => $quick]);
         $this->write('history.json', array_slice($history, 0, 24));
@@ -96,7 +100,16 @@ final class CopyCheck
         if ($copyReady) {
             foreach (scandir($copy) ?: [] as $name) {
                 if (preg_match('/^\d{4}$/', $name) && is_dir("$copy/$name") && ! isset($years[(int) $name])) {
-                    $years[(int) $name] = ['archive' => 'missing', 'copy' => 'ok', 'problems' => ["Το $name υπάρχει μόνο στο δεύτερο αντίγραφο: λείπει από το αρχείο."]];
+                    // review of AR03: the copy is what the year would be put back from: checked too
+                    $entry = ['archive' => 'missing', 'copy' => 'ok', 'problems' => ["Το $name υπάρχει μόνο στο δεύτερο αντίγραφο: λείπει από το αρχείο."]];
+                    $r = $this->checker->check("$copy/$name", ! $quick);
+                    if (! $r['ok']) {
+                        $entry['copy'] = 'failed';
+                        foreach (array_slice($r['problems'], 0, 10) as $p) {
+                            $entry['problems'][] = 'Δεύτερο αντίγραφο: '.$p;
+                        }
+                    }
+                    $years[(int) $name] = $entry;
                 }
             }
         }
@@ -142,7 +155,7 @@ final class CopyCheck
         if (self::running() !== null) {
             return false;
         }
-        $last = self::last();
+        $last = self::lastFull();
         $days = max(1, (int) config('archive.check_days', 7));
         if ($last !== null) {
             $age = CarbonImmutable::parse($last['finished_at'])->diffInHours($now, true);
@@ -150,6 +163,15 @@ final class CopyCheck
                 return false;
             }
             if ($age >= 2 * $days * 24) {
+                return true;
+            }
+        } else {
+            // review of AR03: never checked in full: from the first time the schedule asked, a server never on at
+            // night is checked during the day once it is twice as late
+            $since = self::read('since.json')['since'] ?? null;
+            if ($since === null) {
+                (new self(new PackageChecker))->write('since.json', ['since' => $now->toIso8601String()]);
+            } elseif (CarbonImmutable::parse($since)->diffInHours($now, true) >= 2 * $days * 24) {
                 return true;
             }
         }
@@ -164,6 +186,12 @@ final class CopyCheck
     public static function last(): ?array
     {
         return self::read('last.json');
+    }
+
+    /** @return array<string, mixed>|null the last full check (every file read: the one the schedule and the warning go by) */
+    public static function lastFull(): ?array
+    {
+        return self::read('last-full.json');
     }
 
     /** @return array{started_at: string}|null a check running now (null after a day: one cut off by a restart) */
@@ -187,11 +215,13 @@ final class CopyCheck
     public static function warning(): ?string
     {
         $last = self::last();
+        $full = self::lastFull();
         $days = max(1, (int) config('archive.check_days', 7));
-        if ($last !== null && ! $last['ok']) {
+        // review of AR03: a quick check never clears what a full one found (it does not read the contents)
+        if (($last !== null && ! $last['ok']) || ($full !== null && ! $full['ok'])) {
             return 'Ο τελευταίος έλεγχος του αρχείου βρήκε προβλήματα.';
         }
-        if ($last === null || CarbonImmutable::parse($last['finished_at'])->diffInDays(CarbonImmutable::now(), true) > 3 * $days) {
+        if ($full === null || CarbonImmutable::parse($full['finished_at'])->diffInDays(CarbonImmutable::now(), true) > 3 * $days) {
             return 'Το αρχείο δεν έχει ελεγχθεί πρόσφατα.';
         }
 

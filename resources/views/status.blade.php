@@ -30,6 +30,10 @@
 @else
     <p id="check-last">Τελευταίος έλεγχος: {{ $show::time($check['finished_at']) }}{{ ! empty($check['quick']) ? ' (μόνο μεγέθη)' : '' }} —
         @if ($check['ok'])<span class="text-success fw-semibold" id="check-ok">όλα σωστά</span>@else<span class="text-danger fw-semibold" id="check-failed">βρέθηκαν προβλήματα</span>@endif</p>
+    @if (! empty($check['quick']))
+        <p id="check-last-full">Τελευταίος πλήρης έλεγχος (κάθε αρχείο διαβάστηκε): @if ($full){{ $show::time($full['finished_at']) }} —
+            @if ($full['ok'])<span class="text-success">όλα σωστά</span>@else<span class="text-danger">βρέθηκαν προβλήματα</span>@endif @else<span class="text-body-secondary">κανένας ακόμη</span>@endif</p>
+    @endif
     @foreach ($check['problems'] as $p)<div class="alert alert-warning py-1 mb-1">{{ $p }}</div>@endforeach
     <table class="table table-sm align-middle" id="check-years">
         <thead class="table-light"><tr><th>Έτος</th><th>Αρχείο</th><th>Δεύτερο αντίγραφο</th><th>Προβλήματα</th></tr></thead>

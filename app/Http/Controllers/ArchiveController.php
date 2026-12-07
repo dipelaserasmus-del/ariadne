@@ -104,7 +104,7 @@ class ArchiveController extends Controller
         }
 
         return view('status', $scan + ['summaries' => $years, 'organization' => Archive::organization($scan['years']), 'root' => Archive::root(),
-            'copyRoot' => \App\Archive\CopyCheck::copyRoot(), 'check' => \App\Archive\CopyCheck::last(), 'checking' => \App\Archive\CopyCheck::running(),
+            'copyRoot' => \App\Archive\CopyCheck::copyRoot(), 'check' => \App\Archive\CopyCheck::last(), 'full' => \App\Archive\CopyCheck::lastFull(), 'checking' => \App\Archive\CopyCheck::running(),
             'history' => \App\Archive\CopyCheck::history(), 'checkDays' => max(1, (int) config('archive.check_days', 7))]);
     }
 
