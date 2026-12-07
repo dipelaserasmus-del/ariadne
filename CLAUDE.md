@@ -7,6 +7,9 @@ no database server, no front-end build. It reads **year packages** that ΘΗΣΕ
 (*AR00–AR04*, the owner's decisions of 2026-12-07), `docs/plan/tasks.toml`, `docs/plan/HANDOFF.md`, `OWNER-TODO.md`.
 Each task of this repository closes there too (its report `docs/reports/<ID>.md`, the tracker, the logs).
 
+Knowledge base: [docs/agent/README.md](docs/agent/README.md) (architecture, pitfalls); the manual: [docs/manual/](docs/manual/README.md)
+(user, administrator, system operator) — keep it true in the same PR as a change users or operators see.
+
 ## Rules that never bend
 - **Read-only.** Every route is a GET; nothing writes to the archive (mounted `:ro` at `/archive`); `year.sqlite` is
   opened `mode=ro&immutable=1`. A test (`ArchiveTest::test_read_only_…`) proves it: keep it.

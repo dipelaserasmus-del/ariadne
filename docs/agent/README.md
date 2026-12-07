@@ -1,0 +1,16 @@
+# Knowledge base (for whoever works on ΑΡΙΑΔΝΗ's code)
+
+Read [CLAUDE.md](../../CLAUDE.md) first (the rules), then this. The plan and the owner's decisions are in ΘΗΣΕΑΣ's
+repository (`docs/plan/BACKLOG.md`, *AR00–AR04*).
+
+| Area | Read | Code |
+|---|---|---|
+| The year package (the contract with ΘΗΣΕΑΣ) | [ARCHIVE-PACKAGE.md](../ARCHIVE-PACKAGE.md) | `resources/archive-format/1/`, `App\Archive\Format`, `App\Archive\PackageChecker` |
+| Reading the archive | [ARCHITECTURE.md](ARCHITECTURE.md) | `App\Archive\Archive`, `App\Archive\Package` |
+| Search | [ARCHITECTURE.md](ARCHITECTURE.md#search) | `App\Archive\Search` |
+| Pages and files | [ARCHITECTURE.md](ARCHITECTURE.md#pages) | `App\Http\Controllers\ArchiveController`, `resources/views/` |
+| The check | the system operator's [maintenance](../manual/sysops/maintenance.md) | `App\Console\Commands\CheckCommand` (`ariadne:check`) |
+| Running it | the [system operator's manual](../manual/sysops/index.md) | `Dockerfile`, `docker-compose.yml`, `docker/`, `ariadne.sh` |
+| Tests | [ARCHITECTURE.md](ARCHITECTURE.md#tests) | `tests/`, `e2e/` |
+| What cost time before | [PITFALLS.md](PITFALLS.md) | |
+| The manual (user, administrator, system operator) | [../manual/README.md](../manual/README.md) | |
