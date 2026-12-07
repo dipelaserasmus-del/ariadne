@@ -53,7 +53,9 @@ final class ArchiveSample
 
         $files = [[$protocols[0][0], null, 'Αίτηση: άδεια?.pdf', "files/$year-01/".sprintf('%05d', $protocols[0][0]).'/1-Αίτηση- άδεια-.pdf', "%PDF-1.4 $year\n", 'application/pdf', null]];
         if ($extras) {
-            $db->exec("INSERT INTO deleted_protocols VALUES (1, 3, '2019-02-01', 'Καταχωρίστηκε κατά λάθος', 'Φ.11', 'Νίκος Γεωργίου', 'Μαρία Παπαδοπούλου', '2019-02-01T10:00:00+02:00', '{}')");
+            $db->exec("INSERT INTO deleted_protocols VALUES (1, 1, '2019-02-01', 'Καταχωρίστηκε κατά λάθος', 'Φ.11', 'Νίκος Γεωργίου', 'Μαρία Παπαδοπούλου', '2019-02-01T10:00:00+02:00', '{}')");
+            // the deleted protocol had number 1 too (given again): its history is its own
+            $db->exec("INSERT INTO history (at, user, action, label, number, deleted_protocol) VALUES ('2019-02-01T10:00:00+02:00', 'Νίκος Γεωργίου', 'protocol.trashed', 'Πρωτόκολλο: Στον κάδο', 1, 1)");
             $db->exec("INSERT INTO missing_files VALUES (4, NULL, 'χαμένο.pdf', '2019-03-15T09:00:00+02:00', NULL)");
             $files[] = [4, null, 'Απόφαση.docx', 'files/2019-03/00004/1-Απόφαση.docx', "PK docx\n", 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', null];
             $files[] = [4, null, 'παλιό.pdf', 'files/2019-03/00004/2-παλιό.pdf', "%PDF old\n", 'application/pdf', '2019-03-16T08:00:00+02:00'];
@@ -72,7 +74,7 @@ final class ArchiveSample
         $c = ['protocols' => $counts('SELECT COUNT(*) FROM protocols'), 'assignments' => 0, 'attachments' => count($files),
             'deleted_attachments' => $counts('SELECT COUNT(*) FROM attachments WHERE deleted_at IS NOT NULL OR deleted_protocol IS NOT NULL'),
             'deleted_protocols' => $counts('SELECT COUNT(*) FROM deleted_protocols'), 'missing_files' => $counts('SELECT COUNT(*) FROM missing_files'),
-            'history' => 1, 'folders' => 1, 'users' => 1, 'files' => count($files), 'bytes' => array_sum(array_column($manifestFiles, 'size'))];
+            'history' => $counts('SELECT COUNT(*) FROM history'), 'folders' => 1, 'users' => 1, 'files' => count($files), 'bytes' => array_sum(array_column($manifestFiles, 'size'))];
         $numbers = array_column($protocols, 0);
         $db = null;
 
