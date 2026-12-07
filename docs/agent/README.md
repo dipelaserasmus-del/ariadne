@@ -9,7 +9,7 @@ repository (`docs/plan/BACKLOG.md`, *AR00–AR04*).
 | Reading the archive | [ARCHITECTURE.md](ARCHITECTURE.md) | `App\Archive\Archive`, `App\Archive\Package` |
 | Search | [ARCHITECTURE.md](ARCHITECTURE.md#search) | `App\Archive\Search` |
 | Pages and files | [ARCHITECTURE.md](ARCHITECTURE.md#pages) | `App\Http\Controllers\ArchiveController`, `resources/views/` |
-| The check | the system operator's [maintenance](../manual/sysops/maintenance.md) | `App\Console\Commands\CheckCommand` (`ariadne:check`) |
+| The checks (each year; the archive and its second copy, AR03) | the system operator's [maintenance](../manual/sysops/maintenance.md), [ARCHITECTURE.md](ARCHITECTURE.md#the-check-of-both-copies-ar03) | `App\Console\Commands\CheckCommand` (`ariadne:check`), `App\Archive\CopyCheck`, `App\Console\Commands\CheckCopiesCommand` (`ariadne:check-copies`), `routes/console.php` |
 | Running it | the [system operator's manual](../manual/sysops/index.md) | `Dockerfile`, `docker-compose.yml`, `docker/`, `ariadne.sh` |
 | Tests | [ARCHITECTURE.md](ARCHITECTURE.md#tests) | `tests/`, `e2e/` |
 | What cost time before | [PITFALLS.md](PITFALLS.md) | |
