@@ -33,7 +33,7 @@ documents in ΘΗΣΕΑΣ's repository in the same step. Browser tests: `e2e/` (
 
 ## Commands
 ```bash
-./ariadne.sh up | down | update | status | check [year] | logs | help
+./ariadne.sh up | down | update | status | check [year] | check-copies | logs | help
 vendor/bin/phpunit
 cd e2e && APP_URL=http://localhost:8088 npx playwright test
 ```

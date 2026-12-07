@@ -51,7 +51,7 @@ of the checks are kept in the Docker volume `ariadne-data` (only for *Κατάσ
 
 | What you see | What to do |
 |---|---|
-| The page does not open | `./ariadne.sh status`: are both containers *Up*? If not, `./ariadne.sh up`; `./ariadne.sh logs` for the reason. Is the port free (`ARIADNE_PORT`)? |
+| The page does not open | `./ariadne.sh status`: are the three containers (`ariadne-app`, `ariadne-scheduler`, `ariadne-nginx`) *Up*? If not, `./ariadne.sh up`; `./ariadne.sh logs` for the reason. Is the port free (`ARIADNE_PORT`)? |
 | *Ο φάκελος του αρχείου δεν βρίσκεται* | The disk or share of `ARCHIVE_DIR` is not connected, or the path is wrong. Connect it, then `./ariadne.sh up`. |
 | A year is missing | Is its folder (`2019`) in the archive folder? While ΘΗΣΕΑΣ writes it, it is `.2019.partial` and not shown. |
 | A yellow row on *Κατάσταση* | Read its reason: a newer format (update), a wrong folder name (rename it back), a half copy (copy it again from the second copy). |

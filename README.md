@@ -25,7 +25,7 @@ cd ariadne
 ```
 
 Άλλες εντολές: `./ariadne.sh status` (τρέχει; ποια έτη;), `./ariadne.sh check [έτος]` (έλεγχος κάθε αρχείου),
-`./ariadne.sh update`, `./ariadne.sh help`.
+`./ariadne.sh check-copies` (το αρχείο και το δεύτερο αντίγραφό του), `./ariadne.sh update`, `./ariadne.sh help`.
 
 ## Οδηγίες
 

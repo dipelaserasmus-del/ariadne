@@ -49,5 +49,6 @@ the system operator.
 ## Tests
 `tests/Support/ArchiveSample.php` writes an invented archive (2019 with every kind of file, 2020, a `.partial`).
 `ArchiveTest`: the pages, search, files, safety, read-only (every route GET; the archive byte for byte unchanged after
-every page). `CheckCommandTest`. `e2e/` (Playwright) against a running copy: `APP_URL`, `EVIDENCE` / `MANUAL` for
+every page). `CheckCommandTest`. `CopyCheckTest` (AR03): both copies (damage, a missing year, another package, no second copy, a
+copy-only year), `due()` and quick versus full checks, the e-mail, nothing changed in either copy. `e2e/` (Playwright) against a running copy: `APP_URL`, `EVIDENCE` / `MANUAL` for
 screenshots.
