@@ -1,0 +1,17 @@
+/* ΑΡΙΑΔΝΗ: a few rules over Bootstrap; printing on A4 without menus */
+.bg-ariadne { background: #5b3a6e; }
+.brand-sub { font-size: .75rem; opacity: .85; line-height: 1; }
+.top-search input { min-width: 18rem; }
+table.fields th { width: 14rem; color: #555; font-weight: 600; vertical-align: top; }
+table.fields td { white-space: pre-wrap; }
+.print-only { display: none; }
+mark { background: #ffe58a; padding: 0; }
+@media print {
+  @page { size: A4; margin: 15mm; }
+  .no-print, nav, form, .pagination { display: none !important; }
+  .print-only { display: block; }
+  .print-head { border-bottom: 1px solid #000; margin-bottom: .5rem; font-size: .9rem; }
+  a { color: #000 !important; text-decoration: none; }
+  main { padding: 0 !important; }
+  tr { break-inside: avoid; }
+}

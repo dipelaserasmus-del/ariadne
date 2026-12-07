@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, sqlite3, intl, mbstring
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: vendor/bin/phpunit
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t ariadne-app .
+
+  contract:
+    # The year package's format is the contract with ΘΗΣΕΑΣ, which writes the packages: these files are copies of
+    # its own and must be the same as on its master branch (a change of the format starts there).
+    name: The package format matches ΘΗΣΕΑΣ
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compare with ΘΗΣΕΑΣ's master
+        run: |
+          base=https://raw.githubusercontent.com/dipelaserasmus-del/electronic_protocol/master
+          status=0
+          for f in resources/archive-format/1/year.sql resources/archive-format/1/manifest.schema.json docs/ARCHIVE-PACKAGE.md; do
+            curl -fsSL "$base/$f" -o /tmp/upstream || { echo "cannot fetch $f"; exit 1; }
+            if cmp -s "$f" /tmp/upstream; then echo "same: $f"; else echo "DIFFERENT: $f"; diff -u /tmp/upstream "$f" | head -40; status=1; fi
+          done
+          exit $status
