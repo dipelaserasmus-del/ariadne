@@ -1,0 +1,28 @@
+ΑΡΙΑΔΝΗ — ΣΗΜΕΙΩΣΕΙΣ ΓΙΑ ΤΑ ΠΝΕΥΜΑΤΙΚΑ ΔΙΚΑΙΩΜΑΤΑ ΚΑΙ ΤΙΣ ΑΔΕΙΕΣ
+
+Copyright (c) 2026 thagorastos
+Η ΑΡΙΑΔΝΗ διέπεται από την «Άδεια Μη Εμπορικής Χρήσης — ΑΡΙΑΔΝΗ» (αρχείο LICENSE), από την πρώτη της έκδοση
+(7 Δεκεμβρίου 2026).
+
+Η ΑΡΙΑΔΝΗ διαβάζει τα πακέτα ετών που γράφει το Ηλεκτρονικό Πρωτόκολλο ΘΗΣΕΑΣ
+(https://github.com/dipelaserasmus-del/electronic_protocol), ξεχωριστό έργο με τη δική του άδεια. Η περιγραφή της
+μορφής τους (docs/ARCHIVE-PACKAGE.md, resources/archive-format/) είναι αντίγραφο της περιγραφής του ίδιου Δημιουργού
+στο αποθετήριο εκείνο.
+
+
+1. Ο ΣΚΕΛΕΤΟΣ ΕΦΑΡΜΟΓΗΣ LARAVEL (άδεια MIT)
+
+Αρχεία του σκελετού εφαρμογής Laravel (laravel/laravel: ρυθμίσεις, bootstrap, public/index.php, artisan κ.ά.)
+είναι Copyright (c) Taylor Otwell και διέπονται από την άδεια MIT (https://github.com/laravel/laravel).
+
+
+2. BOOTSTRAP (άδεια MIT)
+
+Το φύλλο στυλ public/css/bootstrap.min.css (Bootstrap 5.3) είναι Copyright (c) 2011-2026 The Bootstrap Authors και
+διέπεται από την άδεια MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE), όπως αναγράφεται στην αρχή του.
+
+
+3. ΒΙΒΛΙΟΘΗΚΕΣ ΤΡΙΤΩΝ
+
+Οι βιβλιοθήκες που εγκαθίστανται από το Composer (composer.lock) και το npm (e2e/package-lock.json, μόνο για τα
+τεστ), ενδεικτικά Laravel και Playwright, διέπονται από τις δικές τους άδειες, που συνοδεύουν κάθε βιβλιοθήκη.
