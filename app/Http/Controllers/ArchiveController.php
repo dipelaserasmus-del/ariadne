@@ -104,7 +104,9 @@ class ArchiveController extends Controller
             $years[$y] = ['summary' => $p->summary(), 'meta' => $p->meta()];
         }
 
-        return view('status', $scan + ['summaries' => $years, 'organization' => Archive::organization($scan['years']), 'root' => Archive::root()]);
+        return view('status', $scan + ['summaries' => $years, 'organization' => Archive::organization($scan['years']), 'root' => Archive::root(),
+            'copyRoot' => \App\Archive\CopyCheck::copyRoot(), 'check' => \App\Archive\CopyCheck::last(), 'full' => \App\Archive\CopyCheck::lastFull(), 'checking' => \App\Archive\CopyCheck::running(),
+            'history' => \App\Archive\CopyCheck::history(), 'checkDays' => max(1, (int) config('archive.check_days', 7))]);
     }
 
     private function package(int $year): Package

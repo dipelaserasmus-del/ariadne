@@ -13,3 +13,9 @@
   (ignored by ΘΗΣΕΑΣ's repository); git commands outside the project folder are refused in Claude's sessions there.
 - **The contract job fails until ΘΗΣΕΑΣ's master has the same format files**: a format change is merged there first,
   then copied here.
+- **This repository needs its own git identity** on the owner's computer (it is not under ΘΗΣΕΑΣ's config): without
+  `git config user.name / user.email` in it, a `git merge` fails with «unable to auto-detect email address», and a
+  filtered output (`| grep CONFLICT`) hides it. Set once, in this repository only.
+- **Test archives stay out of git.** `storage/archive` and `storage/archive-copy` (folders for trying ΑΡΙΑΔΝΗ) are in
+  `.gitignore`; a branch made before the line was added committed a demo copy with `git add -A` (AR04, removed in
+  AR03). Look at `git status` before committing on an older branch.

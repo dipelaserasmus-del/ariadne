@@ -8,9 +8,27 @@ services:
     env_file: .env
     environment:
       ARCHIVE_ROOT: /archive
-    volumes:
+    volumes: &volumes
       # the archive ΘΗΣΕΑΣ writes (its ARCHIVE_DIR), read-only: nothing here can change it
       - ${ARCHIVE_DIR:-./storage/archive}:/archive:ro
+      # AR03: its second copy, on another disk, read-only too
+      - ${ARCHIVE_COPY_DIR:-./storage/archive-copy}:/archive-copy:ro
+      # AR03: the results of the checks (the only thing ΑΡΙΑΔΝΗ keeps)
+      - ariadne-data:/var/www/html/storage/app
+    networks: [ariadne]
+
+  # AR03: the scheduled check of the archive and its second copy (php artisan schedule:work)
+  scheduler:
+    image: ariadne-app
+    container_name: ariadne-scheduler
+    restart: unless-stopped
+    user: www-data
+    env_file: .env
+    environment:
+      ARCHIVE_ROOT: /archive
+    command: ["php", "artisan", "schedule:work"]
+    volumes: *volumes
+    depends_on: [app]
     networks: [ariadne]
 
   nginx:
@@ -27,3 +45,6 @@ services:
 
 networks:
   ariadne:
+
+volumes:
+  ariadne-data:

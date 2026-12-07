@@ -25,6 +25,9 @@
     </div>
 </nav>
 <div class="print-only print-head">{{ $organization ?? null ?: 'Αρχείο πρωτοκόλλου' }} — ΑΡΙΑΔΝΗ, αρχείο πρωτοκόλλου (μόνο για ανάγνωση)</div>
+@if ($warning = \App\Archive\CopyCheck::warning())
+    <div class="alert alert-warning rounded-0 py-1 mb-0 no-print" id="check-warning">{{ $warning }} <a href="{{ route('status') }}">Κατάσταση</a></div>
+@endif
 <main class="container-fluid py-3">
 @yield('content')
 </main>

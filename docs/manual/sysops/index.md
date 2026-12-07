@@ -18,6 +18,7 @@ folder** that ΘΗΣΕΑΣ writes, which it reads without the right to change it
 ./ariadne.sh update          # the newest version, then start again
 ./ariadne.sh status          # running? where is the archive? which years? (a quick check)
 ./ariadne.sh check [year]    # every file of the archive against its fingerprints (slow)
+./ariadne.sh check-copies    # the archive and its second copy, every file, now (also done by itself, weekly)
 ./ariadne.sh logs            # the containers' messages
 ./ariadne.sh help
 ```

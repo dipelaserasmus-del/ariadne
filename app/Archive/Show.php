@@ -27,9 +27,17 @@ final class Show
         return $value && preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $value, $m) ? "$m[3]/$m[2]/$m[1]" : (string) $value;
     }
 
+    /** A time in the office's time zone, whatever offset it was written with (ΘΗΣΕΑΣ writes +02:00 / +03:00) */
     public static function time(?string $value): string
     {
-        return $value && preg_match('/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/', $value, $m) ? "$m[3]/$m[2]/$m[1] $m[4]" : (string) $value;
+        if (! $value || ! preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value)) {
+            return (string) $value;
+        }
+        try {
+            return \Carbon\CarbonImmutable::parse($value)->setTimezone(config('app.timezone'))->format('d/m/Y H:i');
+        } catch (\Throwable) {
+            return (string) $value;
+        }
     }
 
     public static function month(string $month): string
