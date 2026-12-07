@@ -16,6 +16,7 @@ usage() {
   ./ariadne.sh update          get the newest version (git pull) and start it again
   ./ariadne.sh status          is it running, where is the archive, which years it has (a quick check)
   ./ariadne.sh check [year]    check every file of the archive (or of one year) against its fingerprints: slow
+  ./ariadne.sh check-copies    check the archive and its second copy now, every file (also done by itself, weekly)
   ./ariadne.sh logs            the containers' messages (Ctrl+C to stop)
   ./ariadne.sh help            this list
 
@@ -43,7 +44,7 @@ case "${1:-help}" in
   up)
     command -v docker >/dev/null || die "Docker is not installed or not running."
     ensure_env
-    mkdir -p storage/archive
+    mkdir -p storage/archive storage/archive-copy
     compose up -d --build
     port=$(env_value ARIADNE_PORT); echo "ΑΡΙΑΔΝΗ: http://localhost:${port:-8088}  (the users type $(env_value APP_URL))"
     ;;
@@ -58,6 +59,7 @@ case "${1:-help}" in
     in_app php artisan ariadne:check --quick || true
     ;;
   check) shift; in_app php artisan ariadne:check "$@" ;;
+  check-copies) shift; compose exec -T -u www-data app php artisan ariadne:check-copies "$@" ;;
   logs) compose logs -f ;;
   help|-h|--help) usage ;;
   *) usage >&2; echo "unknown command: ./ariadne.sh $1" >&2; exit 1 ;;

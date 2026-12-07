@@ -31,10 +31,20 @@ never shows the exception.
 with its master). `PackageChecker` is ΘΗΣΕΑΣ's `App\Services\Archive\PackageChecker` with this namespace; `Format` is
 the subset of its `PackageFormat` a reader needs, `fold` the same as its `TagList::fold`.
 
+## The check of both copies (AR03)
+`CopyCheck::run()`: every year of the archive (`PackageChecker`, full) and of the second copy (`archive.copy_root`,
+`/archive-copy`): present, the same package (`SHA256SUMS` byte for byte), whole; a year only in the copy is a problem
+too. The result in `archive.checks_dir` (default `storage/app/checks`, the Docker volume `ariadne-data`): `last.json`,
+`history.json`, `running.json` while it runs (forgotten after a day). `due()`: every `check_days`, between
+`check_from` and `check_to` o'clock, at any hour once twice as late. `ariadne:check-copies [--quick] [--if-due]`, asked
+hourly by the `scheduler` container (`routes/console.php`). `warning()`: the line every page shows. An e-mail
+(`Mail::raw`) to `archive.notify` on problems. The web pages stay GET-only: a check is started only by the schedule or
+the system operator.
+
 ## Running
 `Dockerfile` (Ubuntu 26.04, PHP 8.5 FPM, the code and `composer install --no-dev` inside the image), `docker-compose.yml`
-(`app` with the archive `:ro`, `nginx:stable` serving `public/` and passing the rest), `ariadne.sh` (the operator's
-commands). CI (`.github/workflows/ci.yml`): PHPUnit on PHP 8.4 / 8.5, the image, the contract.
+(`app` with the archive and its copy `:ro` and the volume `ariadne-data`, `scheduler` the same image running
+`schedule:work`, `nginx:stable` serving `public/` and passing the rest), `ariadne.sh` (the operator's commands). CI (`.github/workflows/ci.yml`): PHPUnit on PHP 8.4 / 8.5, the image, the contract.
 
 ## Tests
 `tests/Support/ArchiveSample.php` writes an invented archive (2019 with every kind of file, 2020, a `.partial`).

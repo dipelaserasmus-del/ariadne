@@ -189,6 +189,14 @@ class ArchiveTest extends TestCase
         $this->assertFileDoesNotExist($this->root.'/2019/year.sqlite-wal');
     }
 
+    public function test_times_are_shown_in_the_office_s_time_zone(): void
+    {
+        $this->assertSame('Europe/Athens', config('app.timezone'));
+        $this->assertSame('07/12/2026 14:30', \App\Archive\Show::time('2026-12-07T12:30:00+00:00'));
+        $this->assertSame('15/07/2019 09:00', \App\Archive\Show::time('2019-07-15T09:00:00+03:00'));
+        $this->assertSame('15/03/2019', \App\Archive\Show::date('2019-03-15'));
+    }
+
     public function test_the_contract_is_format_1_and_folds_as_thiseas_does(): void
     {
         $this->assertSame(1, Format::manifestSchema()['properties']['format']['const']);
