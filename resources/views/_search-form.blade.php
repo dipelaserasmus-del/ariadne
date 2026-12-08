@@ -26,5 +26,9 @@
             @foreach ($folders as $f)<option @selected(($criteria['folder'] ?? '') === $f)>{{ $f }}</option>@endforeach
         </select>
     </div>
+    @if (($criteria['years'] ?? '') !== '')
+        {{-- AR05: the years ΘΗΣΕΑΣ's link asked for stay in the next search --}}
+        <input type="hidden" name="years" value="{{ $criteria['years'] }}">
+    @endif
     <div class="col-12 col-lg-1"><button class="btn btn-primary w-100" type="submit">Αναζήτηση</button></div>
 </form>

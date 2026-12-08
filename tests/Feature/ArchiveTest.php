@@ -182,10 +182,11 @@ class ArchiveTest extends TestCase
             $this->assertSame(['GET', 'HEAD'], $route->methods(), $route->uri().' must only read');
         }
         $before = $this->fingerprint();
-        foreach (['/', '/search?q=αιτηση', '/2019', '/2019/register/2019-03', '/2019/protocol/4', '/2019/file/1', '/2019/deleted', '/status'] as $url) {
+        foreach (['/', '/search?q=αιτηση', '/search/count?q=x', '/search?q=x&years=2019', '/2019', '/2019/register/2019-03', '/2019/protocol/4', '/2019/file/1', '/2019/deleted', '/status'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->post('/search', ['q' => 'x'])->assertStatus(405);
+        $this->post('/search/count', ['q' => 'x'])->assertStatus(405);
         $this->assertSame($before, $this->fingerprint(), 'nothing in the archive changed');
         $this->assertFileDoesNotExist($this->root.'/2019/year.sqlite-journal');
         $this->assertFileDoesNotExist($this->root.'/2019/year.sqlite-wal');

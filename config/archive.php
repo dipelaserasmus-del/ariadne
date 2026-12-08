@@ -13,4 +13,6 @@ return [
     'check_from' => (int) env('ARCHIVE_CHECK_FROM', 20),
     'check_to' => (int) env('ARCHIVE_CHECK_TO', 7),
     'notify' => env('ARCHIVE_CHECK_NOTIFY', ''),
+    // AR05: /search/count stops after this many seconds (complete=false), below ΘΗΣΕΑΣ's 1 s wait for the answer
+    'count_budget' => 0.8,
 ];
