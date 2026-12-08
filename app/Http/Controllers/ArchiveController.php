@@ -43,8 +43,12 @@ class ArchiveController extends Controller
      */
     public function count(Request $request)
     {
+        // AR05 review: the budget counts from here, opening the packages included, so ΑΡΙΑΔΝΗ stops about when ΘΗΣΕΑΣ
+        // (1 s) stops waiting, even with many years on a slow disk
+        $start = hrtime(true);
         $scan = Archive::scan();
-        $result = $scan['ready'] ? Search::count($scan['years'], $this->criteria($request), (float) config('archive.count_budget', 0.8))
+        $left = max(0.0, (float) config('archive.count_budget', 0.8) - (hrtime(true) - $start) / 1e9);
+        $result = $scan['ready'] ? Search::count($scan['years'], $this->criteria($request), $left)
             : ['years' => [], 'complete' => true];
 
         return response()->json(['format' => 1, 'ready' => $scan['ready'], 'complete' => $result['complete'], 'years' => (object) $result['years']])
