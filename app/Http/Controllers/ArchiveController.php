@@ -25,13 +25,7 @@ class ArchiveController extends Controller
     public function search(Request $request)
     {
         $scan = Archive::scan();
-        $criteria = [
-            'q' => mb_substr((string) $request->query('q', ''), 0, 200),
-            'year' => $request->integer('year') ?: null,
-            'from' => (string) $request->query('from', ''),
-            'to' => (string) $request->query('to', ''),
-            'folder' => mb_substr((string) $request->query('folder', ''), 0, 50),
-        ];
+        $criteria = $this->criteria($request);
         $result = Search::run($scan['years'], $criteria);
         $page = max(1, $request->integer('page', 1));
         $paginator = new LengthAwarePaginator(array_slice($result['rows'], ($page - 1) * Search::PAGE, Search::PAGE),
@@ -39,6 +33,23 @@ class ArchiveController extends Controller
 
         return view('search', $scan + ['organization' => Archive::organization($scan['years']), 'criteria' => $criteria,
             'results' => $paginator, 'capped' => $result['capped'], 'folders' => $this->folders($scan['years'])]);
+    }
+
+    /**
+     * AR05: how many protocols a search finds in each year, as JSON, for ΘΗΣΕΑΣ's server (never for browsers: no
+     * CORS). The same parameters as /search; only numbers come back, never a protocol's text.
+     * {"format":1,"ready":true,"complete":true,"years":{"2015":9}}: ready=false when the archive folder is missing,
+     * complete=false when the time budget ran out (archive.count_budget).
+     */
+    public function count(Request $request)
+    {
+        $scan = Archive::scan();
+        $result = $scan['ready'] ? Search::count($scan['years'], $this->criteria($request), (float) config('archive.count_budget', 0.8))
+            : ['years' => [], 'complete' => true];
+
+        return response()->json(['format' => 1, 'ready' => $scan['ready'], 'complete' => $result['complete'], 'years' => (object) $result['years']])
+            ->header('Cache-Control', 'no-store')
+            ->header('X-Content-Type-Options', 'nosniff');
     }
 
     public function year(int $year)
@@ -107,6 +118,20 @@ class ArchiveController extends Controller
         return view('status', $scan + ['summaries' => $years, 'organization' => Archive::organization($scan['years']), 'root' => Archive::root(),
             'copyRoot' => \App\Archive\CopyCheck::copyRoot(), 'check' => \App\Archive\CopyCheck::last(), 'full' => \App\Archive\CopyCheck::lastFull(), 'checking' => \App\Archive\CopyCheck::running(),
             'history' => \App\Archive\CopyCheck::history(), 'checkDays' => max(1, (int) config('archive.check_days', 7))]);
+    }
+
+    /** The search's parameters, cut to their sizes (the same for /search and /search/count) */
+    private function criteria(Request $request): array
+    {
+        return [
+            'q' => mb_substr((string) $request->query('q', ''), 0, 200),
+            'year' => $request->integer('year') ?: null,
+            'from' => (string) $request->query('from', ''),
+            'to' => (string) $request->query('to', ''),
+            'folder' => mb_substr((string) $request->query('folder', ''), 0, 50),
+            // AR05: only these years (ΘΗΣΕΑΣ's link sends the years it no longer holds)
+            'years' => mb_substr((string) $request->query('years', ''), 0, 300),
+        ];
     }
 
     private function package(int $year): Package

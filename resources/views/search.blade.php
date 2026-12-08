@@ -3,6 +3,10 @@
 @section('content')
 <h1 class="h4">Αναζήτηση στο αρχείο</h1>
 @include('_search-form')
+@if (($criteria['years'] ?? '') !== '')
+    {{-- AR05: ΘΗΣΕΑΣ's link searches only the years it no longer holds --}}
+    <p class="small text-body-secondary" id="search-years">Μόνο στα έτη: {{ implode(', ', \App\Archive\Search::years($criteria['years'])) ?: '—' }}</p>
+@endif
 @php $show = \App\Archive\Show::class; @endphp
 @if ($results->total() === 0)
     <p class="text-body-secondary" id="no-results">{{ ($criteria['q'] ?? '') === '' && ! $criteria['from'] && ! $criteria['to'] && ! $criteria['folder'] ? 'Γράψτε τι ψάχνετε.' : 'Κανένα αποτέλεσμα.' }}</p>

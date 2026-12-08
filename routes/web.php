@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 // ΑΡΙΑΔΝΗ: read-only. Every page is a GET; nothing here writes (no form posts, no sign-in: the owner, 2026-12-07).
 Route::get('/', [ArchiveController::class, 'home'])->name('home');
 Route::get('/search', [ArchiveController::class, 'search'])->name('search');
+// AR05: how many protocols a search finds per year, as JSON, for ΘΗΣΕΑΣ's server
+Route::get('/search/count', [ArchiveController::class, 'count'])->name('search.count');
 Route::get('/status', [ArchiveController::class, 'status'])->name('status');
 Route::get('/{year}', [ArchiveController::class, 'year'])->whereNumber('year')->name('year');
 Route::get('/{year}/register/{month}', [ArchiveController::class, 'month'])->whereNumber('year')

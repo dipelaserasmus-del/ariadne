@@ -18,5 +18,10 @@
 
 After a change: `./ariadne.sh up`.
 
+**ΘΗΣΕΑΣ asks ΑΡΙΑΔΝΗ** (AR05): when ΘΗΣΕΑΣ's setting *Αναζήτηση και στην ΑΡΙΑΔΝΗ* is on, ΘΗΣΕΑΣ's server
+asks `/search/count` how many protocols a search finds in each old year. Only numbers per year come back, never a
+protocol's text; but the search words are in the address, so they are written to nginx's access log
+(`./ariadne.sh logs`). Nothing to set in ΑΡΙΑΔΝΗ: ΘΗΣΕΑΣ's server must reach ΑΡΙΑΔΝΗ's address (see ΘΗΣΕΑΣ's manual).
+
 **On a network share** (a NAS): mount it in Ubuntu first (e.g. under `/mnt/nas/protocol-archive`) and put that path in
 `ARCHIVE_DIR`. Reading only is enough for ΑΡΙΑΔΝΗ; ΘΗΣΕΑΣ needs to write there.

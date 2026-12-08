@@ -16,15 +16,25 @@ database server, no sessions that matter, no users, no front-end build.
 ## Search
 `Search::run($packages, $criteria)`: per year, `protocols_fts` (FTS5 over the already folded `protocols.search`) with
 each word as a prefix phrase (`"word"*`, FTS signs stripped first), or a number (`123`, `123/2019`), dates, folder;
-at most `PER_YEAR` rows a year, merged newest first, then paged (`PAGE` = 50).
+at most `PER_YEAR` rows a year, merged newest first, then paged (`PAGE` = 50). `criteria()` makes the search ready
+once, `conditions($n, $year)` gives each year's WHERE (or skips the year): `run()` and `count()` share them, so they
+always find the same protocols. `years=2015,2016` (AR05; at most 50, each four digits, others dropped; given but
+none valid: nothing found) limits both to those years: ΘΗΣΕΑΣ sends the years it no longer holds, and the form keeps
+them as a hidden field. `Search::count($packages, $criteria, $budget)` (AR05): one `COUNT(*)` a year (no attachments,
+no order, no cap), years with none left out; the time is checked before each year and past the budget
+(`archive.count_budget`, 0.8 s, below ΘΗΣΕΑΣ's 1 s wait) it stops with `complete=false`.
 
 ## Pages
-`ArchiveController`: `/` (years), `/search`, `/status`, `/{year}`, `/{year}/register/{month}`, `/{year}/deleted`,
+`ArchiveController`: `/` (years), `/search`, `/search/count`, `/status`, `/{year}`, `/{year}/register/{month}`, `/{year}/deleted`,
 `/{year}/protocol/{number}`, `/{year}/file/{id}`. Every route a GET. Files: `response()->file()` with the original
 name (`filename*=UTF-8''…`), inline for PDF / pictures / text, a download otherwise; `nosniff` and a sandboxing CSP,
 so a stored HTML never runs. Views: Blade with `public/css/bootstrap.min.css` (5.3, local) and `ariadne.css` (print:
 A4, no menus); `App\Archive\Show` formats dates (`dd/mm/yyyy`), times and sizes. Errors in Greek (`errors/`); a 500
-never shows the exception.
+never shows the exception. `/search/count` (AR05), for ΘΗΣΕΑΣ's server, never for browsers (no CORS): the same
+parameters as `/search`, only numbers back:
+`{"format":1,"ready":true,"complete":true,"years":{"2015":9}}` (`ready=false`: the archive folder missing;
+`complete=false`: the time budget ran out), `Cache-Control: no-store`, `nosniff`. Only `scan()` and `Search::count()`:
+no organization, no folders, no view.
 
 ## The contract
 `resources/archive-format/1/` and `docs/ARCHIVE-PACKAGE.md` are ΘΗΣΕΑΣ's, unchanged (CI job *contract* compares them
@@ -49,6 +59,7 @@ the system operator.
 ## Tests
 `tests/Support/ArchiveSample.php` writes an invented archive (2019 with every kind of file, 2020, a `.partial`).
 `ArchiveTest`: the pages, search, files, safety, read-only (every route GET; the archive byte for byte unchanged after
-every page). `CheckCommandTest`. `CopyCheckTest` (AR03): both copies (damage, a missing year, another package, no second copy, a
+every page). `SearchCountTest` (AR05): the counts per year add up to `/search`'s total for every search, `years=`,
+empty and FTS-sign searches, `ready` / `complete`, the headers. `CheckCommandTest`. `CopyCheckTest` (AR03): both copies (damage, a missing year, another package, no second copy, a
 copy-only year), `due()` and quick versus full checks, the e-mail, nothing changed in either copy. `e2e/` (Playwright) against a running copy: `APP_URL`, `EVIDENCE` / `MANUAL` for
 screenshots.

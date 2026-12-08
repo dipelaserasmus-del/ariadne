@@ -15,4 +15,9 @@ The first page (*Έτη*) has the search at the top; every page has a search box
 
 If there are very many results, the page says so: add a word, a year or dates.
 
+From **ΘΗΣΕΑΣ**: when its search results say how many protocols ΑΡΙΑΔΝΗ finds in the old years, its button
+*Αναζήτηση στην ΑΡΙΑΔΝΗ* opens this search with the same words, already done. It searches only the years that are no
+longer in ΘΗΣΕΑΣ (the page says *Μόνο στα έτη: …*; the address has `years=2015,2016`), so it finds what ΘΗΣΕΑΣ
+counted. A new search from that page keeps those years; to search every year, use the search in the top bar.
+
 Nothing found? Check that the year is in the archive (*Έτη*): the current years are in ΘΗΣΕΑΣ.
