@@ -13,4 +13,5 @@ repository (`docs/plan/BACKLOG.md`, *AR00–AR04*).
 | Running it | the [system operator's manual](../manual/sysops/index.md) | `Dockerfile`, `docker-compose.yml`, `docker/`, `ariadne.sh` |
 | Tests | [ARCHITECTURE.md](ARCHITECTURE.md#tests) | `tests/`, `e2e/` |
 | What cost time before | [PITFALLS.md](PITFALLS.md) | |
-| The manual (user, administrator, system operator) | [../manual/README.md](../manual/README.md) | |
+| The manual (user, administrator, system operator), in English and in Greek (`docs/manual/el/`, GR03) | [../manual/README.md](../manual/README.md) · the Greek words: ΘΗΣΕΑΣ's [GLOSSARY-EL.md](https://github.com/dipelaserasmus-del/electronic_protocol/blob/master/docs/agent/GLOSSARY-EL.md) | both editions alike: `python3 tools/manual_parity.py` (CI *manual*) |
+| The manual in the repository's wiki, both editions, after each merge (GR03) | ΘΗΣΕΑΣ's [MANUAL-WIKI.md](https://github.com/dipelaserasmus-del/electronic_protocol/blob/master/docs/MANUAL-WIKI.md) | `tools/manual_wiki.py` and `tests/wiki/` (copies of ΘΗΣΕΑΣ's), `.github/workflows/wiki.yml` |

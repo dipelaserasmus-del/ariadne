@@ -46,3 +46,16 @@ jobs:
             if cmp -s "$f" /tmp/upstream; then echo "same: $f"; else echo "DIFFERENT: $f"; diff -u /tmp/upstream "$f" | head -40; status=1; fi
           done
           exit $status
+
+  manual:
+    # GR03: the Greek edition of the manual (docs/manual/el) says the same as the English one: headings, pictures,
+    # links, code, screen labels, anchors (tools/manual_parity.py, a copy of ΘΗΣΕΑΣ's).
+    name: The Greek manual matches the English one
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/manual_parity.py
+      - name: The manual converts to wiki pages
+        run: |
+          python3 tests/wiki/test_manual_wiki.py -v
+          python3 tools/manual_wiki.py --check
