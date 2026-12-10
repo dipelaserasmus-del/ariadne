@@ -12,4 +12,6 @@ office find, open, download and print them. It only reads: nothing in the archiv
 
 - The screens are in Greek; their labels are quoted exactly as they appear, in italics (*Αναζήτηση*).
 - The pictures show invented demo data, taken by the browser tests (`MANUAL=1`, see `e2e/`).
-- This is the English edition, written to be translated into Greek with ΘΗΣΕΑΣ's manual.
+- Two editions with the same pages: this one in English, and the Greek one in `el/`
+  ([Ελληνική έκδοση](el/README.md)). A change is made in both. The repository's wiki shows both, generated from this
+  folder.
