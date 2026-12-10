@@ -12,4 +12,4 @@ A year is written into the archive from **ΘΗΣΕΑΣ**, never from ΑΡΙΑΔ�
 Writing a package removes nothing from ΘΗΣΕΑΣ: the year stays there too. Removing a year from ΘΗΣΕΑΣ after it is in
 the archive is a separate, later step, with its own checks (ΘΗΣΕΑΣ's administrator's manual says how).
 
-ΘΗΣΕΑΣ's manual: *Old years (ΑΡΙΑΔΝΗ)* in its administrator's part.
+ΘΗΣΕΑΣ's manual: [Old years (ΑΡΙΑΔΝΗ)](https://github.com/dipelaserasmus-del/electronic_protocol/blob/master/docs/manual/admin/old-years.md) in its administrator's part.

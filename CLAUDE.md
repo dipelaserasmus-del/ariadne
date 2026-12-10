@@ -8,7 +8,9 @@ no database server, no front-end build. It reads **year packages** that ΘΗΣΕ
 Each task of this repository closes there too (its report `docs/reports/<ID>.md`, the tracker, the logs).
 
 Knowledge base: [docs/agent/README.md](docs/agent/README.md) (architecture, pitfalls); the manual: [docs/manual/](docs/manual/README.md)
-(user, administrator, system operator) — keep it true in the same PR as a change users or operators see.
+(user, administrator, system operator) — keep it true in the same PR as a change users or operators see, **in both
+editions**: English (`docs/manual/`) and Greek (`docs/manual/el/`, with ΘΗΣΕΑΣ's `docs/agent/GLOSSARY-EL.md`);
+`python3 tools/manual_parity.py` must print OK (CI).
 
 ## Rules that never bend
 - **Read-only.** Every route is a GET; nothing writes to the archive (mounted `:ro` at `/archive`); `year.sqlite` is
