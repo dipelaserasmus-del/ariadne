@@ -17,13 +17,31 @@ import os
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import urllib.parse
 
 ROOT = pathlib.Path('docs/manual')
-# the repository the pages link back to: CI's own (GR03: ΑΡΙΑΔΝΗ's repository uses this same file), else ΘΗΣΕΑΣ's
-REPO = os.environ.get('GITHUB_REPOSITORY') or 'dipelaserasmus-del/electronic_protocol'
+def repository_from_url(url):
+    """`owner/name` of a GitHub remote address (https or ssh), else None."""
+    m = re.search(r'github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?/?$', url or '')
+    return m.group(1) if m else None
+
+
+def repository():
+    """The repository the pages link back to: CI's own (GITHUB_REPOSITORY), else this checkout's `origin` (GR03: ΘΗΣΕΑΣ
+    and ΑΡΙΑΔΝΗ use this same file), else ΘΗΣΕΑΣ's."""
+    if os.environ.get('GITHUB_REPOSITORY'):
+        return os.environ['GITHUB_REPOSITORY']
+    try:
+        url = subprocess.run(['git', 'remote', 'get-url', 'origin'], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        url = ''
+    return repository_from_url(url.strip()) or 'dipelaserasmus-del/electronic_protocol'
+
+
+REPO = repository()
 BLOB = f'https://github.com/{REPO}/blob/master/'
 RAW = f'https://raw.githubusercontent.com/{REPO}/master/'
 
